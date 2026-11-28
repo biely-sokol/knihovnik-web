@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knihovník – overenie</title>
+<style>
+  body { margin:0; background:#fff; color:#000; font-family:system-ui,sans-serif; display:flex; min-height:100vh; align-items:center; justify-content:center; text-align:center; }
+  main { padding:16px; }
+  p { margin:0 0 16px; }
+</style>
+<script src="https://www.google.com/recaptcha/enterprise.js" async defer></script>
+<script>
+  // Token sa odošle do appky cez JavaScript kanál "KnihovnikCaptcha" (Flutter WebView).
+  function onOk(token) {
+    if (window.KnihovnikCaptcha && window.KnihovnikCaptcha.postMessage) {
+      window.KnihovnikCaptcha.postMessage(token);
+    }
+  }
+</script>
+</head>
+<body>
+<main>
+  <p>Dosiahol si denný limit vkladania. Potvrď, že si človek.</p>
+  <div class="g-recaptcha" data-sitekey="DOPLNIT_SITE_KEY" data-callback="onOk"></div>
+</main>
+</body>
+</html>
