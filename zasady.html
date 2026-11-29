@@ -167,7 +167,7 @@
 <body>
 <h1 id="zásady-ochrany-osobných-údajov-aplikácia-knihovník">Zásady
 ochrany osobných údajov – aplikácia Knihovník</h1>
-<p>Posledná aktualizácia: 28. novembra 2026</p>
+<p>Posledná aktualizácia: 29. novembra 2026</p>
 <h2 id="prevádzkovateľ">1. Prevádzkovateľ</h2>
 <p>Prevádzkovateľom aplikácie Knihovník (ďalej len „aplikácia“) je jej
 autor, ktorého totožnosť a kontaktné údaje sú uvedené v bode 10 týchto
@@ -227,8 +227,8 @@ aplikácie. Vložením návrhu bezodplatne súhlasíte s ich použitím v
 jazykovej databáze aplikácie.</p>
 <h3 id="technické-údaje">2.3 Technické údaje</h3>
 <ul>
-<li>Počet vložených záznamov z daného zariadenia za posledných 24 hodín
-(na ochranu proti zneužitiu, pozri bod 4).</li>
+<li>Počet vložených záznamov z daného zariadenia za posledných 24 hodín (na ochranu proti zneužitiu, pozri bod 4).</li>
+<li>Nevratný hash IP adresy a počet overovaných slov za poslednú hodinu a deň (na ochranu jazykovej databázy pred hromadným sťahovaním, pozri bod 4). Samotná IP adresa sa v týchto počítadlách neukladá.</li>
 <li>Bežné technické záznamy (logy) prevádzky služby, ktoré vedie
 poskytovateľ databázy (Supabase), vrátane IP adresy zariadenia, ktoré sa
 na server pripojilo. Uchovávajú sa na krátku dobu podľa pravidiel
@@ -280,7 +280,7 @@ písm. a) GDPR</td>
 6 ods. 1 písm. f) GDPR</td>
 </tr>
 <tr class="odd">
-<td>Technické údaje o počte vložení, IP adresa v logoch</td>
+<td>Technické údaje o počte vložení, hash IP adresy v počítadlách limitov, IP adresa v logoch</td>
 <td>Ochrana pred zneužitím a spamom, bezpečnosť služby</td>
 <td>Oprávnený záujem prevádzkovateľa (bezpečnosť a integrita databázy),
 čl. 6 ods. 1 písm. f) GDPR</td>
@@ -304,7 +304,7 @@ zneužitiu (spamovaniu) databázy. Služba reCAPTCHA môže spracúvať aj IP
 adresu a údaje o zariadení a správaní na účely rozlíšenia človeka od
 skriptu podľa vlastných zásad spoločnosti Google. Toto opatrenie slúži
 výhradne na ochranu integrity databázy, nie na sledovanie používateľov.
-Počítadlá sa po 7 dňoch automaticky mažú.</p>
+Počítadlá vkladania záznamov (viazané na identifikátor zariadenia) sa po 7 dňoch automaticky mažú. Okrem toho server na ochranu jazykovej databázy pred hromadným sťahovaním eviduje počet overovaných slov podľa IP adresy. Ide o samostatné počítadlá: ukladá sa v nich len nevratný hash IP adresy s denne sa meniacou solou (nie samotná IP adresa) a počet slov a po 3 dňoch sa automaticky mažú.</p>
 <h2 id="komu-údaje-sprístupňujeme-tretie-strany">5. Komu údaje
 sprístupňujeme (tretie strany)</h2>
 <p>Na prevádzku aplikácie využívame nasledovné externé služby:</p>
@@ -335,6 +335,7 @@ správca vymazať.</li>
 alebo zamietnutie). Ak návrh zostane nevybavený, uchováva sa najviac do
 jeho vybavenia alebo vymazania správcom.</li>
 <li>Počítadlá vkladania (device token a počet) sa mažú po 7 dňoch.</li>
+<li>Počítadlá overovaných slov (hash IP adresy a počet) sa mažú po 3 dňoch.</li>
 <li>Zálohy databázy sa uchovávajú 90 dní.</li>
 <li>Údaje správcov sa uchovávajú po dobu, počas ktorej je osoba
 správcom.</li>
