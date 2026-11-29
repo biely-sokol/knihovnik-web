@@ -216,10 +216,11 @@ telefónne čísla, e-mailové adresy a pod.).</li>
 <li><strong>Text rozpoznaný zo snímky (OCR).</strong> Ak do modulu
 Úprava textov vložíte text zo snímky obrazovky alebo fotografie,
 rozpoznanie textu prebieha priamo vo vašom zariadení. Snímka sa
-neodosiela na žiadny server a neukladá sa. Ďalej sa s rozpoznaným textom
-nakladá rovnako ako s textom vloženým ručne (pozri vyššie). Na snímkach
-sa často nachádzajú mená, správy alebo iné osobné údaje, preto
-používajte len snímky, ktoré neobsahujú osobné údaje.</li>
+neodosiela na žiadny server a neukladá sa. Prístup k fotoaparátu a
+galérii sa používa len na výber snímky na rozpoznanie textu. Ďalej sa s
+rozpoznaným textom nakladá rovnako ako s textom vloženým ručne (pozri
+vyššie). Na snímkach sa často nachádzajú mená, správy alebo iné osobné
+údaje, preto používajte len snímky, ktoré neobsahujú osobné údaje.</li>
 </ul>
 <p>Schválené slová, frázy a nahrávky sú dostupné všetkým používateľom
 aplikácie. Vložením návrhu bezodplatne súhlasíte s ich použitím v
@@ -295,14 +296,15 @@ ods. 1 písm. f) GDPR</td>
 <h2 id="ochrana-proti-zneužitiu-rate-limiting">4. Ochrana proti
 zneužitiu (rate limiting)</h2>
 <p>Aplikácia eviduje počet vložených záznamov z jedného zariadenia
-(identifikovaného device tokenom) za posledných 24 hodín. Po prekročení
-stanoveného limitu aplikácia požiada o jednoduché overenie (Google
-reCAPTCHA), aby sa predišlo automatizovanému zneužitiu (spamovaniu)
-databázy. Služba reCAPTCHA môže spracúvať aj IP adresu a údaje o
-zariadení a správaní na účely rozlíšenia človeka od skriptu podľa
-vlastných zásad spoločnosti Google. Toto opatrenie slúži výhradne na
-ochranu integrity databázy, nie na sledovanie používateľov. Počítadlá sa
-po 7 dňoch automaticky mažú.</p>
+(identifikovaného device tokenom alebo náhodným identifikátorom
+vygenerovaným v aplikácii, ak ste nepovolili notifikácie) za posledných
+24 hodín. Po prekročení stanoveného limitu aplikácia požiada o
+jednoduché overenie (Google reCAPTCHA), aby sa predišlo automatizovanému
+zneužitiu (spamovaniu) databázy. Služba reCAPTCHA môže spracúvať aj IP
+adresu a údaje o zariadení a správaní na účely rozlíšenia človeka od
+skriptu podľa vlastných zásad spoločnosti Google. Toto opatrenie slúži
+výhradne na ochranu integrity databázy, nie na sledovanie používateľov.
+Počítadlá sa po 7 dňoch automaticky mažú.</p>
 <h2 id="komu-údaje-sprístupňujeme-tretie-strany">5. Komu údaje
 sprístupňujeme (tretie strany)</h2>
 <p>Na prevádzku aplikácie využívame nasledovné externé služby:</p>
